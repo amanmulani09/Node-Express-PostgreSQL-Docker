@@ -1,5 +1,5 @@
 import express from "express";
-
+import validateUser from "../middleware/inputValidator.js";
 import {
   getAllUsers,
   getUserById,
@@ -12,9 +12,9 @@ const router = express.Router();
 
 // define routes
 router.get("/users", getAllUsers);
-router.post("/user", createUser);
+router.post("/user", validateUser, createUser);
 router.get("/user/:id", getUserById);
-router.put("/user/:id", updateUser);
+router.put("/user/:id", validateUser, updateUser);
 router.delete("/user/:id", deleteUser);
 
 export default router;
