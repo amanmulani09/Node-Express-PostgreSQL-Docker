@@ -2,6 +2,16 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import pool from "./config/db.js";
+
+//routes
+import userRoutes from "./routes/userRoutes.js";
+
+//middlewares
+import errorHandler from "./middleware/errorHandler.js";
+
+//db
+import createUserTable from "./repositories/createrUserTable.js";
+
 dotenv.config();
 
 const app = express();
@@ -13,9 +23,15 @@ app.use(express.json());
 app.use(cors());
 
 // Routes
+app.use("/api/v1/user", userRoutes);
 
 //Error Handling middleware
+app.use(errorHandler);
 
+//create table before starting the server
+createUserTable();
+
+//server
 app.listen(PORT, () => {
   console.log(`Server is running on http:localhost:${PORT}`);
 });
